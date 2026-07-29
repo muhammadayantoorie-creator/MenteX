@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "users": {
+      "title": "Users",
+      "description": "Authenticated user accounts and role configurations",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["Administrator", "Teacher", "Student"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "exams": {
+      "title": "Exams",
+      "description": "University Examination Schedule",
+      "type": "object",
+      "properties": {
+        "courseCode": { "type": "string" },
+        "courseName": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "shift": { "type": "string" },
+        "department": { "type": "string" }
+      }
+    },
+    "activity": {
+      "title": "Activity Audit Logs",
+      "description": "System activity logs and audit trails",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "user": { "type": "string" }
+      }
+    }
+  }
+}
