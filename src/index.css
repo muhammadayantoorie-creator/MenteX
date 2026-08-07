@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+/* ==========================================================================
+   CSS Custom Properties for Dynamic Themes
+   ========================================================================== */
+
+/* THEME 1 — SUNRISE (Orange + White) [Default] */
+:root, .theme-sunrise {
+  --color-primary: #F97316;       /* Primary Color */
+  --color-secondary: #FB923C;     /* Secondary Color */
+  --color-accent: #FDBA74;        /* Accent Color */
+  --color-light-bg: #FFFDF8;      /* Background */
+  --color-sec-bg: #FFF7ED;        /* Secondary Background */
+  --color-card-bg: #FFFFFF;       /* Cards */
+  --color-border: #FED7AA;        /* Borders */
+  --color-text-pri: #111827;      /* Primary Text */
+  --color-text-sec: #4B5563;      /* Secondary Text */
+  --color-text-muted: #6B7280;    /* Muted Text */
+  --color-icon: #EA580C;          /* Icons */
+  --color-hover: #C2410C;         /* Hover */
+  --color-selected: #FFEDD5;      /* Selected Items */
+  --color-table-header: #FFF7ED;  /* Table Header */
+  --color-table-row: #FFFFFF;     /* Table Rows */
+  --color-table-alt: #FFF7ED;     /* Table Alternate Rows */
+
+  /* State colors */
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+  --color-info: #F97316;
+}
+
+/* THEME 2 — FRESH MINT (Light Green + White) */
+.theme-mint {
+  --color-primary: #22C55E;       /* Primary Color */
+  --color-secondary: #4ADE80;     /* Secondary Color */
+  --color-accent: #86EFAC;        /* Accent Color */
+  --color-light-bg: #F8FFFA;      /* Background */
+  --color-sec-bg: #ECFDF5;        /* Secondary Background */
+  --color-card-bg: #FFFFFF;       /* Cards */
+  --color-border: #BBF7D0;        /* Borders */
+  --color-text-pri: #111827;      /* Primary Text */
+  --color-text-sec: #4B5563;      /* Secondary Text */
+  --color-text-muted: #6B7280;    /* Muted Text */
+  --color-icon: #16A34A;          /* Icons */
+  --color-hover: #15803D;         /* Hover */
+  --color-selected: #DCFCE7;      /* Selected Items */
+  --color-table-header: #ECFDF5;  /* Table Header */
+  --color-table-row: #FFFFFF;     /* Table Rows */
+  --color-table-alt: #F0FDF4;     /* Table Alternate Rows */
+
+  /* State colors */
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+  --color-info: #22C55E;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Map violet tailwind utility colors to theme variables */
+  --color-violet-50: var(--color-sec-bg);
+  --color-violet-100: var(--color-selected);
+  --color-violet-200: var(--color-border);
+  --color-violet-300: var(--color-accent);
+  --color-violet-400: var(--color-secondary);
+  --color-violet-500: var(--color-primary);
+  --color-violet-600: var(--color-primary);
+  --color-violet-700: var(--color-hover);
+  --color-violet-800: var(--color-hover);
+  --color-violet-900: var(--color-text-pri);
+  --color-violet-950: var(--color-text-pri);
+
+  /* Map purple tailwind utility colors */
+  --color-purple-50: var(--color-sec-bg);
+  --color-purple-100: var(--color-selected);
+  --color-purple-200: var(--color-border);
+  --color-purple-300: var(--color-accent);
+  --color-purple-400: var(--color-secondary);
+  --color-purple-500: var(--color-primary);
+  --color-purple-600: var(--color-primary);
+  --color-purple-700: var(--color-hover);
+
+  /* Map orange tailwind utility colors */
+  --color-orange-50: var(--color-sec-bg);
+  --color-orange-100: var(--color-selected);
+  --color-orange-200: var(--color-border);
+  --color-orange-300: var(--color-accent);
+  --color-orange-400: var(--color-secondary);
+  --color-orange-500: var(--color-primary);
+  --color-orange-600: var(--color-primary);
+  --color-orange-700: var(--color-hover);
+
+  /* Map emerald tailwind utility colors */
+  --color-emerald-50: var(--color-sec-bg);
+  --color-emerald-100: var(--color-selected);
+  --color-emerald-200: var(--color-border);
+  --color-emerald-300: var(--color-accent);
+  --color-emerald-400: var(--color-secondary);
+  --color-emerald-500: var(--color-primary);
+  --color-emerald-600: var(--color-primary);
+  --color-emerald-700: var(--color-hover);
+
+  /* Map green tailwind utility colors */
+  --color-green-50: var(--color-sec-bg);
+  --color-green-100: var(--color-selected);
+  --color-green-200: var(--color-border);
+  --color-green-300: var(--color-accent);
+  --color-green-400: var(--color-secondary);
+  --color-green-500: var(--color-primary);
+  --color-green-600: var(--color-primary);
+  --color-green-700: var(--color-hover);
+
+  /* Map slate/gray text & border colors */
+  --color-slate-50: var(--color-sec-bg);
+  --color-slate-100: var(--color-sec-bg);
+  --color-slate-200: var(--color-border);
+  --color-slate-300: var(--color-text-muted);
+  --color-slate-400: var(--color-text-muted);
+  --color-slate-500: var(--color-text-sec);
+  --color-slate-600: var(--color-text-sec);
+  --color-slate-700: var(--color-text-pri);
+  --color-slate-800: var(--color-card-bg);
+  --color-slate-900: var(--color-card-bg);
+  --color-slate-950: var(--color-text-pri);
+
+  --color-gray-50: var(--color-sec-bg);
+  --color-gray-100: var(--color-sec-bg);
+  --color-gray-200: var(--color-border);
+  --color-gray-300: var(--color-text-muted);
+  --color-gray-400: var(--color-text-muted);
+  --color-gray-500: var(--color-text-sec);
+  --color-gray-600: var(--color-text-sec);
+  --color-gray-700: var(--color-text-pri);
+  --color-gray-800: var(--color-text-pri);
+  --color-gray-900: var(--color-text-pri);
+  --color-gray-950: var(--color-text-pri);
+}
+
+/* ==========================================================================
+   Theme Layout Overrides & High-Contrast Specificity Rules
+   ========================================================================== */
+body, html, #root {
+  background-color: var(--color-light-bg) !important;
+  color: var(--color-text-pri) !important;
+}
+
+/* Card, Header, and Sidebar Backgrounds */
+.bg-white,
+header,
+aside,
+.bg-slate-900,
+.dark .bg-slate-900,
+.dark header,
+.dark aside {
+  background-color: var(--color-card-bg) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Secondary Backgrounds */
+.bg-gray-50,
+.bg-slate-50,
+.bg-orange-50,
+.bg-violet-50,
+.bg-emerald-50,
+.bg-green-50,
+.dark .bg-slate-800,
+.dark .bg-slate-850 {
+  background-color: var(--color-sec-bg) !important;
+}
+
+/* Borders */
+.border-gray-100,
+.border-gray-200,
+.border-gray-300,
+.border-slate-100,
+.border-slate-200,
+.border-slate-800,
+.border-orange-200,
+.border-violet-200,
+.border-emerald-200,
+.dark .border-slate-800,
+.dark .border-slate-700 {
+  border-color: var(--color-border) !important;
+}
+
+/* Selected Items */
+.bg-orange-100,
+.bg-violet-100,
+.bg-emerald-100,
+.bg-green-100 {
+  background-color: var(--color-selected) !important;
+}
+
+/* Primary Buttons */
+button.bg-orange-600,
+button.bg-violet-600,
+button.bg-emerald-600,
+button.bg-green-600,
+button.bg-primary,
+.bg-orange-600,
+.bg-violet-600,
+.bg-emerald-600,
+.bg-green-600 {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+}
+
+button.bg-orange-600:hover,
+button.bg-violet-600:hover,
+button.bg-emerald-600:hover,
+button.bg-green-600:hover,
+.bg-orange-600:hover,
+.bg-violet-600:hover,
+.bg-emerald-600:hover,
+.bg-green-600:hover {
+  background-color: var(--color-hover) !important;
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   TABLES STYLING ACCORDING TO SPECIFICATION
+   ========================================================================== */
+table th,
+thead tr th {
+  background-color: var(--color-table-header) !important;
+  color: var(--color-text-pri) !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid var(--color-border) !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  letter-spacing: 0.05em !important;
+}
+
+table tbody tr {
+  background-color: var(--color-table-row) !important;
+  color: var(--color-text-pri) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: var(--color-table-alt) !important;
+}
+
+table tbody tr:hover {
+  background-color: var(--color-selected) !important;
+}
+
+/* ==========================================================================
+   TEXT VISIBILITY & ACCESSIBILITY CONTRAST RULES
+   ========================================================================== */
+
+/* Primary Text (#111827) */
+h1, h2, h3, h4, h5, h6,
+.text-gray-900, .text-slate-900, .text-gray-800, .text-slate-800, .text-black, .text-slate-950,
+.dark .dark\:text-white, .dark .dark\:text-gray-100, .dark .dark\:text-gray-200 {
+  color: var(--color-text-pri) !important;
+}
+
+/* Secondary Text (#4B5563) */
+p,
+.text-gray-600, .text-slate-600, .text-gray-700, .text-slate-700,
+.dark .dark\:text-gray-300 {
+  color: var(--color-text-sec) !important;
+}
+
+/* Muted Text / Disabled Text (#6B7280) */
+.text-gray-400, .text-slate-400, .text-gray-500, .text-slate-500,
+.dark .dark\:text-gray-400, .dark .dark\:text-gray-500 {
+  color: var(--color-text-muted) !important;
+}
+
+/* Icon colors */
+.text-orange-600,
+.text-violet-600,
+.text-emerald-600,
+.text-green-600,
+.text-orange-500,
+.text-violet-500,
+.text-emerald-500 {
+  color: var(--color-icon) !important;
+}
+
+/* Text on Dark Buttons & Hero Banners MUST stay White EXCEPT nested white buttons, inputs & cards */
+button.bg-orange-600,
+button.bg-violet-600,
+button.bg-emerald-600,
+button.bg-green-600,
+.bg-orange-600 :not(.bg-white):not(.bg-white *):not(input):not(select):not(button.bg-white *),
+.bg-violet-600 :not(.bg-white):not(.bg-white *):not(input):not(select):not(button.bg-white *),
+.bg-emerald-600 :not(.bg-white):not(.bg-white *):not(input):not(select):not(button.bg-white *),
+.bg-green-600 :not(.bg-white):not(.bg-white *):not(input):not(select):not(button.bg-white *),
+.bg-gradient-to-br.from-orange-500 :not(.bg-white):not(.bg-white *):not(input):not(select):not(button.bg-white *),
+.bg-gradient-to-br.from-emerald-500 :not(.bg-white):not(.bg-white *):not(input):not(select):not(button.bg-white *) {
+  color: #FFFFFF !important;
+}
+
+/* Ensure white buttons, inputs, selects, and cards inside hero banners or anywhere always have 100% visible text */
+button.bg-white,
+.bg-white input,
+.bg-white select {
+  color: #0F172A;
+}
+
+button.bg-white span:not([class*="text-"]):not([class*="!text-"]) {
+  color: #0F172A;
+}
+
+button.bg-white .text-orange-600,
+button.bg-white .text-orange-700,
+button.bg-white.text-orange-600,
+button.bg-white.text-orange-700,
+.text-orange-600 {
+  color: #EA580C !important;
+}
+
+button.bg-white .text-emerald-600,
+button.bg-white .text-emerald-700,
+button.bg-white.text-emerald-600,
+button.bg-white.text-emerald-700,
+.text-emerald-600 {
+  color: #059669 !important;
+}
+
+/* Links & Theme Accent Links */
+a, button.text-violet-600, button.text-orange-600, button.text-emerald-600 {
+  color: var(--color-primary);
+}
+
+/* System State Colors */
+.text-red-600, .text-rose-600, .text-red-500, .text-rose-500 {
+  color: var(--color-error) !important;
+}
+.text-emerald-600, .text-green-600, .text-emerald-500, .text-green-500 {
+  color: var(--color-success) !important;
+}
+.text-amber-600, .text-yellow-600, .text-amber-500, .text-yellow-500 {
+  color: var(--color-warning) !important;
+}
+
+/* Input Elements */
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+  border-radius: 10px !important;
+  background-color: var(--color-card-bg) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text-pri) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--color-text-muted) !important;
+  opacity: 1 !important;
+}
+
+select option {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+}
+
+/* Subtle shadows */
+.shadow-sm,
+.shadow-md,
+.shadow-xs {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.01) !important;
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.2);
+  border-radius: 9999px;
+}
+
+button, a, input, select, textarea, .card, .rounded-2xl, .rounded-xl, header, aside, tr {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-duration: 250ms !important;
+}
+
+.rounded-2xl {
+  border-radius: 16px !important;
+}
+.rounded-xl {
+  border-radius: 12px !important;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}

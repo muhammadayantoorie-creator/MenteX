@@ -7,6 +7,7 @@ import { CONFIG } from './src/backend/config/config';
 import { logger } from './src/backend/logger/logger';
 import apiRouter from './src/backend/routes';
 import { errorHandler } from './src/backend/middleware/error.middleware';
+import { AppError } from './src/backend/middleware/error.middleware';
 
 async function startServer() {
   const app = express();
@@ -52,6 +53,10 @@ async function startServer() {
       system: 'ExamFlow Backend',
       time: new Date().toISOString(),
     });
+  });
+
+  app.use('/api', (req, res, next) => {
+    next(new AppError(`API route ${req.method} ${req.originalUrl} was not found.`, 404));
   });
 
   // Global Error Handler Middleware

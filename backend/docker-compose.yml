@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: nutech_postgres_db
+    environment:
+      POSTGRES_DB: exam_allocation_db
+      POSTGRES_USER: nutech_admin
+      POSTGRES_PASSWORD: secure_password_123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nutech_admin -d exam_allocation_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: nutech_redis_broker
+    ports:
+      - "6379:6379"
+
+  web:
+    build: .
+    container_name: nutech_django_api
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SECRET_KEY=django-insecure-university-exam-seat-allocation-secret-key-2026
+      - DJANGO_DEBUG=True
+      - DATABASE_URL=postgres://nutech_admin:secure_password_123@db:5432/exam_allocation_db
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  celery_worker:
+    build: .
+    container_name: nutech_celery_worker
+    command: celery -A exam_system worker --loglevel=info
+    volumes:
+      - .:/app
+    environment:
+      - DJANGO_SECRET_KEY=django-insecure-university-exam-seat-allocation-secret-key-2026
+      - DJANGO_DEBUG=True
+      - DATABASE_URL=postgres://nutech_admin:secure_password_123@db:5432/exam_allocation_db
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+
+volumes:
+  pgdata:
