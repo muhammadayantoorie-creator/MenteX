@@ -1,6 +1,6 @@
 # MenteX
 
-![MenteX logo](public/mentex_logo.jpg)
+![MenteX logo](https://raw.githubusercontent.com/muhammadayantoorie-creator/MenteX/main/public/mentex_logo.jpg)
 
 MenteX is an enterprise university examination management platform for scheduling exams, allocating seats, assigning invigilation duties, managing student and faculty records, publishing admit cards, and supporting examination-day verification.
 
@@ -22,13 +22,13 @@ The repository includes the exact project branding and campus artwork used by th
 
 | MenteX branding | NUTECH campus |
 | --- | --- |
-| ![MenteX logo](public/mentex_logo.jpg) | ![NUTECH campus](public/campus_aerial_view.jpg) |
+| ![MenteX logo](https://raw.githubusercontent.com/muhammadayantoorie-creator/MenteX/main/public/mentex_logo.jpg) | ![NUTECH campus](https://raw.githubusercontent.com/muhammadayantoorie-creator/MenteX/main/public/campus_aerial_view.jpg) |
 
 The application UI is rendered from the React components in `src/components` and uses the same assets shown above. An exact captured view of the current MenteX loading screen is included here:
 
-![MenteX loading screen](docs/screenshots/mentex-landing.png)
+![MenteX loading screen](https://raw.githubusercontent.com/muhammadayantoorie-creator/MenteX/main/docs/screenshots/mentex-landing.png)
 
-The original full-resolution capture is available at [docs/screenshots/mentex-auth.png](docs/screenshots/mentex-auth.png). Additional authenticated workspace captures can be added to the same folder after signing in with a configured Firebase project.
+The original full-resolution capture is available at [docs/screenshots/mentex-auth.png](https://raw.githubusercontent.com/muhammadayantoorie-creator/MenteX/main/docs/screenshots/mentex-auth.png). Additional authenticated workspace captures can be added to the same folder after signing in with a configured Firebase project.
 
 ## Architecture
 
