@@ -1,5 +1,7 @@
 # MenteX
 
+**Author:** Muhammad Ayan
+
 ![MenteX logo](https://raw.githubusercontent.com/muhammadayantoorie-creator/MenteX/main/public/mentex_logo.jpg)
 
 MenteX is an enterprise university examination management platform for scheduling exams, allocating seats, assigning invigilation duties, managing student and faculty records, publishing admit cards, and supporting examination-day verification.
